@@ -29,7 +29,7 @@ No Node.js or complex setup required!
 
 1. **Clone the repository:**
    ```bash
-   git clone [https://github.com/YOUR_USERNAME/AI-Automation-2026.git](https://github.com/YOUR_USERNAME/AI-Automation-2026.git)
+   git clone [https://github.com/AbuTarik/AI-Automation-2026.git](https://github.com/AbuTarik/AI-Automation-2026.git)
    ```
 2. **Navigate to the project folder:**
    ```bash
@@ -50,4 +50,4 @@ The figures and strategic insights presented in this dashboard are drawn from in
 
 ## 📄 License
 
-This project is licensed under the [MIT License](LICENSE) - feel free to use and modify it as you like.
+This project is licensed under the [MIT License](LICENSE) - created by **Abdulrahman Musa**. Feel free to use and modify it as you like.
