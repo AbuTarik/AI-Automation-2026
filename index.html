@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مستقبل أتمتة الذكاء الاصطناعي 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+            background-color: #fdfbf7;
+            color: #1a202c;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #2c7a7b, #2d3748);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #2c7a7b;
+            transform: translateY(-2px);
+        }
+        .tab-active {
+            border-bottom: 3px solid #2c7a7b;
+            color: #2c7a7b;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Chosen Palette: Warm Professionalism (Background: #fdfbf7, Accents: #2c7a7b (Teal), #2d3748 (Slate)) -->
+    
+    <!-- Application Structure Plan: 
+        1. Hero Section: Direct impact of 2026 trends.
+        2. Dashboard (Explore Data): Interactive market size & spending growth.
+        3. Competitive Matrix: Dynamic comparison table with category filtering.
+        4. Trend Pulse: Interactive flip-cards for Agentic AI, MCP, and DSLMs.
+        5. Growth Sectors: Horizontal bar chart showing CAGR by industry.
+        6. Knowledge Paths: Interactive toggle between No-Code and Pro-Code roadmaps.
+        Rationale: This non-linear structure allows users to jump to financial data (analysts), competitive positioning (executives), or learning (beginners) effortlessly.
+    -->
+
+    <!-- Visualization & Content Choices:
+        - Market Growth -> Dynamic Bar/Line Chart (Chart.js) -> Shows exponential jump to 2.52T in 2026.
+        - Competitor Comparison -> Interactive HTML Table with JS filters -> Evaluates TCO and Strengths.
+        - Industry CAGR -> Horizontal Bar Chart -> Highlights Healthcare as fastest growing (36%).
+        - Learning Path -> Dynamic State Toggle -> Switches content based on user persona.
+        - NO SVG/Mermaid: Using Unicode symbols and Canvas-based charts.
+    -->
+
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <nav class="sticky top-0 z-50 glass-card shadow-sm px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="text-xl font-bold gradient-text">أتمتة 2026</div>
+            <div class="hidden md:flex gap-8 text-sm font-medium">
+                <a href="#stats" class="nav-link">السوق</a>
+                <a href="#compare" class="nav-link">المنافسون</a>
+                <a href="#trends" class="nav-link">التوجهات</a>
+                <a href="#roadmap" class="nav-link">خارطة الطريق</a>
+            </div>
+            <button class="bg-[#2c7a7b] text-white px-5 py-2 rounded-full text-sm hover:bg-[#285e61] transition">التوصيات</button>
+        </div>
+    </nav>
+
+    <header class="max-w-5xl mx-auto pt-16 pb-12 px-6 text-center">
+        <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">سوق أتمتة الذكاء الاصطناعي 2026: <br><span class="text-[#2c7a7b]">عصر الوكلاء المستقلين</span></h1>
+        <p class="text-lg text-gray-600 mb-8 max-w-3xl mx-auto">
+            يشهد عام 2026 تحولاً جذرياً من الأتمتة الخطية إلى الأنظمة الوكيلة (Agentic AI) التي تدير المؤسسات بكفاءة تشغيلية غير مسبوقة، مع إنفاق عالمي يتجاوز 2.5 تريليون دولار.
+        </p>
+    </header>
+
+    <section id="stats" class="max-w-7xl mx-auto py-12 px-6">
+        <div class="mb-10">
+            <h2 class="text-2xl font-bold mb-4">لوحة مؤشرات السوق العالمي</h2>
+            <p class="text-gray-600">نحلل هنا القفزة المالية الضخمة في حجم الإنفاق على الذكاء الاصطناعي والأتمتة المستقلة، حيث يمثل عام 2026 نقطة الانطلاق الكبرى للنمو بنسبة 44% سنوياً.</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-8">
+            <div class="glass-card p-6 rounded-2xl shadow-sm">
+                <h3 class="text-lg font-semibold mb-6 text-center">حجم الإنفاق العالمي على الذكاء الاصطناعي (تريليون $)</h3>
+                <div class="chart-container">
+                    <canvas id="marketGrowthChart"></canvas>
+                </div>
+                <p class="mt-4 text-xs text-center text-gray-500">المصدر: Gartner 2026 Analysis</p>
+            </div>
+            <div class="glass-card p-6 rounded-2xl shadow-sm">
+                <h3 class="text-lg font-semibold mb-6 text-center">نمو سوق برمجيات الوكلاء (مليار $)</h3>
+                <div class="chart-container">
+                    <canvas id="agentSoftwareChart"></canvas>
+                </div>
+                <p class="mt-4 text-xs text-center text-gray-500">معدل نمو سنوي هائل بنسبة 139%</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="compare" class="bg-[#f7f5f0] py-16 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-10 text-center">
+                <h2 class="text-2xl font-bold mb-4">مصفوفة المقارنة التنافسية</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">مقارنة بين عمالقة الأتمتة والوافدين الجدد. اختر الفئة لتصفية النتائج وفهم التكلفة الإجمالية للملكية (TCO).</p>
+            </div>
+
+            <div class="flex justify-center gap-3 mb-8 overflow-x-auto pb-2">
+                <button onclick="filterCompetitors('all')" class="competitor-filter px-4 py-2 rounded-full border border-gray-300 text-sm hover:border-[#2c7a7b] active">الكل</button>
+                <button onclick="filterCompetitors('RPA')" class="competitor-filter px-4 py-2 rounded-full border border-gray-300 text-sm hover:border-[#2c7a7b]">RPA مؤسسي</button>
+                <button onclick="filterCompetitors('Agentic')" class="competitor-filter px-4 py-2 rounded-full border border-gray-300 text-sm hover:border-[#2c7a7b]">وكلاء أصليين</button>
+                <button onclick="filterCompetitors('Workflow')" class="competitor-filter px-4 py-2 rounded-full border border-gray-300 text-sm hover:border-[#2c7a7b]">تدفق عمل بصري</button>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-right border-collapse glass-card rounded-xl overflow-hidden shadow-sm">
+                    <thead>
+                        <tr class="bg-gray-100 border-b">
+                            <th class="p-4 text-sm font-bold">المنصة</th>
+                            <th class="p-4 text-sm font-bold">الفئة</th>
+                            <th class="p-4 text-sm font-bold">نقاط القوة</th>
+                            <th class="p-4 text-sm font-bold">التكلفة (TCO)</th>
+                            <th class="p-4 text-sm font-bold">الحالة المثالية</th>
+                        </tr>
+                    </thead>
+                    <tbody id="competitorTable">
+                        <!-- Content populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="trends" class="max-w-7xl mx-auto py-16 px-6">
+        <h2 class="text-2xl font-bold mb-10 text-center">التوجهات التكنولوجية الكبرى 2026</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="glass-card p-8 rounded-2xl border-t-4 border-[#2c7a7b]">
+                <div class="text-4xl mb-4">🤖</div>
+                <h3 class="text-xl font-bold mb-3">الأتمتة الوكيلة (Agentic AI)</h3>
+                <p class="text-sm text-gray-600 leading-relaxed">الانتقال من القواعد الثابتة إلى وكلاء يتخذون قرارات مستقلة، يخططون، وينفذون المهام بدلاً من مجرد اتباع مسارات مسجلة.</p>
+            </div>
+            <div class="glass-card p-8 rounded-2xl border-t-4 border-slate-700">
+                <div class="text-4xl mb-4">🔗</div>
+                <h3 class="text-xl font-bold mb-3">بروتوكول MCP</h3>
+                <p class="text-sm text-gray-600 leading-relaxed">بروتوكول سياق النموذج الذي يتيح للوكلاء الاتصال المباشر والآمن بالبيانات المؤسسية دون بناء موصلات برمجية مخصصة.</p>
+            </div>
+            <div class="glass-card p-8 rounded-2xl border-t-4 border-orange-400">
+                <div class="text-4xl mb-4">🎯</div>
+                <h3 class="text-xl font-bold mb-3">النماذج المتخصصة (DSLMs)</h3>
+                <p class="text-sm text-gray-600 leading-relaxed">صعود النماذج اللغوية الصغيرة الموجهة لقطاعات معينة (كالتأمين أو القانون) لتقليل التكلفة وزيادة الدقة بنسبة 210%.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-[#2d3748] text-white py-16 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2">
+                <h2 class="text-3xl font-bold mb-6">القطاعات الأعلى نمواً (2026-2033)</h2>
+                <p class="text-gray-400 mb-8 leading-relaxed">تهيمن الرعاية الصحية على النمو مدفوعة بالحاجة لتقليل الأخطاء الإدارية وتلخيص الملفات الطبية، تليها الخدمات المالية لإدارة المخاطر والالتزام.</p>
+                <div class="chart-container h-80">
+                    <canvas id="sectorChart"></canvas>
+                </div>
+            </div>
+            <div class="md:w-1/2 grid grid-cols-2 gap-4">
+                <div class="p-6 bg-white/10 rounded-xl">
+                    <div class="text-2xl font-bold text-[#2c7a7b] mb-1">36%</div>
+                    <div class="text-sm">نمو الرعاية الصحية</div>
+                </div>
+                <div class="p-6 bg-white/10 rounded-xl">
+                    <div class="text-2xl font-bold text-[#2c7a7b] mb-1">18.9%</div>
+                    <div class="text-sm">حصة القطاع المالي</div>
+                </div>
+                <div class="p-6 bg-white/10 rounded-xl">
+                    <div class="text-2xl font-bold text-[#2c7a7b] mb-1">139%</div>
+                    <div class="text-sm">نمو برمجيات الوكلاء</div>
+                </div>
+                <div class="p-6 bg-white/10 rounded-xl">
+                    <div class="text-2xl font-bold text-[#2c7a7b] mb-1">44%</div>
+                    <div class="text-sm">نمو الإنفاق السنوي</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="roadmap" class="max-w-4xl mx-auto py-20 px-6">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold mb-4">خارطة طريق 2026 للتعلم والتطبيق</h2>
+            <p class="text-gray-600">اختر المسار الذي يناسبك بناءً على مهاراتك وأهدافك المهنية.</p>
+        </div>
+
+        <div class="flex justify-center gap-4 mb-10">
+            <button onclick="switchPath('no-code')" id="btn-no-code" class="path-tab px-8 py-3 rounded-xl font-bold transition-all shadow-sm tab-active">بدون كود (No-Code)</button>
+            <button onclick="switchPath('pro-code')" id="btn-pro-code" class="path-tab px-8 py-3 rounded-xl font-bold transition-all shadow-sm bg-gray-200">مطور تقني (Pro-Code)</button>
+        </div>
+
+        <div id="path-content" class="glass-card p-10 rounded-3xl relative overflow-hidden">
+            <!-- Dynamic path content -->
+        </div>
+    </section>
+
+    <footer class="bg-gray-100 py-12 px-6 border-t">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-8">
+            <div>
+                <div class="text-xl font-bold gradient-text mb-4">أتمتة الذكاء الاصطناعي 2026</div>
+                <p class="text-sm text-gray-500">تقرير تحليلي وتطبيق تفاعلي لبيانات السوق والنمو المستقبلي.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">التحذيرات الاستراتيجية</h4>
+                <ul class="text-sm text-gray-600 space-y-2">
+                    <li>⚠️ تجنب فخ الأدوات المجانية غير المتكاملة.</li>
+                    <li>⚠️ احذر استخدام الوكلاء المكلفين للمهام البسيطة.</li>
+                    <li>⚠️ جودة البيانات هي حجر الأساس للأتمتة.</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">التواصل</h4>
+                <p class="text-sm text-gray-600">هذا التطبيق مبني بناءً على بيانات تقرير سوق الأتمتة 2026.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data Objects
+        const competitors = [
+            { name: "Power Automate", category: "Workflow", strength: "تكامل M365 وAzure", cost: "منخفض للمؤسسات", usage: "بيئات مايكروسوفت", type: "Workflow" },
+            { name: "UiPath", category: "RPA", strength: "أتمتة الأنظمة القديمة وIDP", cost: "مرتفع جداً ($80k+)", usage: "القطاعات المنظمة", type: "RPA" },
+            { name: "Automation Anywhere", category: "RPA", strength: "سحابة بالكامل وتعدين العمليات", cost: "متوسط إلى مرتفع", usage: "الأتمتة الإدراكية", type: "RPA" },
+            { name: "Agentforce", category: "Agentic", strength: "بيانات CRM فورية", cost: "قائم على التفاعلات", usage: "المبيعات والخدمة", type: "Agentic" },
+            { name: "n8n", category: "Workflow", strength: "استضافة ذاتية وسيادة البيانات", cost: "مجاني / مرن", usage: "حساسية البيانات (EU)", type: "Workflow" },
+            { name: "Zapier", category: "Workflow", strength: "7000+ موصل تطبيق", cost: "مرتفع عند الحجم الكبير", usage: "أتمتة SaaS سريعة", type: "Workflow" }
+        ];
+
+        const paths = {
+            'no-code': {
+                title: "المستخدم الخبير (Power User)",
+                steps: [
+                    { t: "هندسة الأوامر", d: "إتقان Prompt Chaining وXML Tagging لتوجيه النماذج بدقة." },
+                    { t: "أدوات التدفق", d: "استخدام Zapier وn8n لبناء مسارات معالجة شرطية." },
+                    { t: "Vibe Coding", d: "تطوير تطبيقات أولية باللغة الطبيعية عبر Lovable وCursor." },
+                    { t: "اختبار الغلاف", d: "توفير التكاليف عبر تنفيذ المهام في النماذج العامة قبل الاشتراك في أدوات متخصصة." }
+                ]
+            },
+            'pro-code': {
+                title: "باني أنظمة الذكاء الاصطناعي (Builder)",
+                steps: [
+                    { t: "الأساسيات (1-3)", d: "تعلم Python وPandas والتمثيل الرياضي للمصفوفات." },
+                    { t: "تعلم الآلة (4-6)", d: "فهم Scikit-Learn ومعايير التقييم (Precision/Recall)." },
+                    { t: "التعلم العميق (7-9)", d: "استخدام PyTorch وتعدين معمارية Transformers." },
+                    { t: "هندسة الوكلاء (10+)", d: "بناء حاويات وكلاء باستخدام LangChain وبروتوكول MCP." }
+                ]
+            }
+        };
+
+        // Charts Logic
+        function initCharts() {
+            const ctx1 = document.getElementById('marketGrowthChart').getContext('2d');
+            new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: ['2025', '2026', '2027 (توقع)'],
+                    datasets: [{
+                        label: 'إجمالي الإنفاق العالمي',
+                        data: [1.75, 2.52, 3.33],
+                        backgroundColor: ['#e2e8f0', '#2c7a7b', '#2d3748'],
+                        borderRadius: 8
+                    }]
+                },
+                options: { maintainAspectRatio: false, plugins: { legend: { display: false } } }
+            });
+
+            const ctx2 = document.getElementById('agentSoftwareChart').getContext('2d');
+            new Chart(ctx2, {
+                type: 'line',
+                data: {
+                    labels: ['2025', '2026'],
+                    datasets: [{
+                        label: 'برمجيات الوكلاء',
+                        data: [86.4, 206.5],
+                        borderColor: '#2c7a7b',
+                        backgroundColor: 'rgba(44, 122, 123, 0.1)',
+                        fill: true,
+                        tension: 0.4,
+                        borderWidth: 3
+                    }]
+                },
+                options: { maintainAspectRatio: false }
+            });
+
+            const ctx3 = document.getElementById('sectorChart').getContext('2d');
+            new Chart(ctx3, {
+                type: 'bar',
+                data: {
+                    labels: ['الرعاية الصحية', 'المالية (BFSI)', 'اللوجستيات', 'التسويق'],
+                    datasets: [{
+                        label: 'معدل النمو السنوي %',
+                        data: [36, 18.9, 25, 22],
+                        backgroundColor: '#2c7a7b',
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    maintainAspectRatio: false,
+                    scales: { x: { ticks: { color: '#fff' } }, y: { ticks: { color: '#fff' } } },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+        // Competitor Filtering logic
+        function filterCompetitors(type) {
+            const container = document.getElementById('competitorTable');
+            container.innerHTML = '';
+            
+            const filtered = type === 'all' ? competitors : competitors.filter(c => c.type === type);
+            
+            filtered.forEach(c => {
+                const row = `
+                    <tr class="hover:bg-gray-50 transition border-b border-gray-100">
+                        <td class="p-4 text-sm font-bold text-[#2c7a7b]">${c.name}</td>
+                        <td class="p-4 text-xs font-medium text-gray-500">${c.category}</td>
+                        <td class="p-4 text-sm">${c.strength}</td>
+                        <td class="p-4 text-xs font-semibold text-slate-600">${c.cost}</td>
+                        <td class="p-4 text-sm text-gray-700">${c.usage}</td>
+                    </tr>
+                `;
+                container.innerHTML += row;
+            });
+
+            document.querySelectorAll('.competitor-filter').forEach(btn => {
+                btn.classList.remove('bg-[#2c7a7b]', 'text-white');
+            });
+            event.target.classList.add('bg-[#2c7a7b]', 'text-white');
+        }
+
+        // Roadmap Switching
+        function switchPath(pathKey) {
+            const content = document.getElementById('path-content');
+            const path = paths[pathKey];
+            
+            content.innerHTML = `
+                <h3 class="text-2xl font-bold mb-8 text-[#2c7a7b]">${path.title}</h3>
+                <div class="space-y-6">
+                    ${path.steps.map((s, i) => `
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-full bg-[#2c7a7b] text-white flex items-center justify-center font-bold flex-shrink-0">${i+1}</div>
+                            <div>
+                                <h4 class="font-bold mb-1">${s.t}</h4>
+                                <p class="text-sm text-gray-600">${s.d}</p>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+
+            document.querySelectorAll('.path-tab').forEach(btn => {
+                btn.classList.remove('tab-active', 'bg-white');
+                btn.classList.add('bg-gray-200');
+            });
+            document.getElementById(`btn-${pathKey}`).classList.add('tab-active', 'bg-white');
+            document.getElementById(`btn-${pathKey}`).classList.remove('bg-gray-200');
+        }
+
+        // Initialize Everything
+        window.onload = () => {
+            initCharts();
+            filterCompetitors('all');
+            switchPath('no-code');
+        };
+    </script>
+</body>
+</html>
